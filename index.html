@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 días chulis en Dublín</title>
+<meta name="claude:search" content="Calendario de 21 días con planes en Dublín tipo rasca y gana. Cada día es una puerta georgiana de color; al pulsarla se rasca una tarjeta dorada y aparece el plan.">
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9efe8;--ink:#12372a;--card:#fffdf6;--brick:#9c4a36;--gold:#d9a520;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e241c;--ink:#eaf3e6;--card:#17362a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e241c;--ink:#eaf3e6;--card:#17362a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;padding:24px 16px}
+main{max-width:860px;margin:auto;text-align:center}
+h1{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,6vw,3.2rem);margin:0 0 8px}
+p{margin:4px 0 20px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;background:var(--brick);padding:14px;border-radius:8px}
+@media(max-width:640px){#grid{grid-template-columns:repeat(3,1fr)}}
+.door{border:4px solid #fffdf6;border-radius:999px 999px 3px 3px;background:var(--c);color:#fff;aspect-ratio:3/5;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 4px 10px;min-width:0;overflow:hidden}
+.fan{width:100%;aspect-ratio:2/1;border-bottom:3px solid #fffdf6;background:repeating-conic-gradient(from 270deg at 50% 100%,#bfe0e8 0 28deg,#fffdf6 28deg 30deg)}
+.num{font-family:"Uncial Antiqua",Georgia,serif;font-size:1.6rem;text-shadow:0 1px 2px #0008}
+.knob{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #7a5a0a}
+.door.open{background:var(--card);color:var(--ink);border-color:var(--gold)}
+.door.open .num{text-shadow:none;font-size:1.1rem}
+.door.open .fan{display:none}
+.door.open .num{margin-top:22px}
+.emo{font-size:1.8rem}
+.short{font-size:.8rem;font-weight:700;line-height:1.2}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+dialog{border:5px solid var(--gold);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,380px);padding:18px;text-align:center}
+dialog::backdrop{background:#000a}
+h2{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;margin:0 0 12px}
+#zone{position:relative;height:300px;border:2px dashed var(--gold);border-radius:10px;overflow:hidden}
+#plan{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px}
+#plan b{font-size:1.2rem}
+#plan p{margin:6px 0 0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.btn{font:700 1rem Nunito,system-ui,sans-serif;margin:14px 4px 0;padding:9px 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.intro{max-width:62ch;margin:0 auto 20px;line-height:1.6}
+.intro p{margin:0 0 10px}
+.door.zero{grid-column:1/-1;aspect-ratio:auto;width:min(100%,220px);min-height:150px;justify-self:center}
+.door.zero .fan{aspect-ratio:3/1}
+#plan{overflow:auto;justify-content:safe center}
+.intro summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+@media(max-width:640px){body{padding:10px 8px}h1{font-size:1.45rem}p{margin:2px 0 8px}
+.intro{font-size:.85rem;line-height:1.4;margin-bottom:8px}
+#grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:6px}
+.door{border-width:2px;padding:0 1px 4px;aspect-ratio:1/2}
+.door.zero{width:90px;min-height:84px;aspect-ratio:auto}
+.door .num{font-size:1rem}.door.open .num{margin-top:8px;font-size:.7rem}
+.short{display:none}.emo{font-size:1.2rem}.knob{width:7px;height:7px}
+.btn{margin-top:8px}}
+.fb{grid-column:1/-1;background:var(--card);color:var(--ink);border-left:12px solid var(--c);border-radius:6px;padding:10px;text-align:left}
+.fb summary{font-weight:700;cursor:pointer}
+html:not(.js) #count,html:not(.js) #reset{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>21 días chulis en Dublín ☘️</h1>
+<details class="intro" id="intro" open><summary>📜 La aventura</summary>
+<p>Dublín es la ciudad de la magia y los pubs, hogar de techbros y cerveceros. Pero todos sabemos que, en cierta época del año, ese misterio llega acompañado de algún que otro nubarrón capaz de esconder todo lo que la ciudad tiene para disfrutar.</p>
+<p>Por eso hay que planteárselo como una aventura en la que cada día cuenta. Cada día es una de las típicas puertas de Dublín: ve abriéndolas y descubre la aventura que te depara. Detrás hay un plan para cada jornada, que podrás ir cumpliendo cuando más lo necesites. No hay prisa ni orden obligatorio: el mapa es tuyo.</p>
+<p>Coge tu chubasquero, afila el instinto explorador y abre la primera puerta. 🌦️</p>
+</details>
+<p><span id="count"></span> Toca una puerta para descubrir el plan.</p>
+<div id="grid"><details class="fb" style="--c:#1f6f4a"><summary>Día 0</summary><b>💌 Empezamos fuerte</b><br>Plan sorpresa para estrenar el calendario. Ponte guapi, que tienes una cita con Elenuski.</details><details class="fb" style="--c:#c98a00"><summary>Día 1</summary><b>📜 Ratón de biblioteca</b><br>Plántate en Trinity College y a buscar el famoso manuscrito, el Book of Kells. Pista: no está en el baño.</details><details class="fb" style="--c:#232b33"><summary>Día 2</summary><b>💋 Peaje de besitos</b><br>A cruzar el Ha’penny Bridge. Ojo, que Elenuski exigirá el tradicional peaje de 200 besitos. No se admite Bizum.</details><details class="fb" style="--c:#1d4e89"><summary>Día 3</summary><b>🎸 La banda del pub</b><br>Convence a tus amigos (con pucheritos si hace falta) y plantaos en un pub donde toque la típica banda en directo. Se permite cantar sin saberse la letra.</details><details class="fb" style="--c:#17707a"><summary>Día 4</summary><b>🚲 ¡Día de excursión!</b><br>Toca ir a Howth. ¿Piernas con ganas? En bici. ¿Piernas en huelga? En DART.</details><details class="fb" style="--c:#b3262e"><summary>Día 5</summary><b>🦌 Operación Bambi</b><br>¡Día de bici! Date una vuelta por Phoenix Park. Reto extra: hazte amigo de un ciervo. Su número de teléfono puntúa doble.</details><details class="fb" style="--c:#5b3a75"><summary>Día 6</summary><b>🚪 Puertiteo</b><br>Paséate por Merrion Square, elige tu puerta favorita y hazle una buena sesión de fotos.</details><details class="fb" style="--c:#1f6f4a"><summary>Día 7</summary><b>🍺 Split the G</b><br>Ve a tu pub favorito, pide una Guinness y haz el Split the G. Si no sale a la primera, ya sabes, la ciencia requiere práctica.</details><details class="fb" style="--c:#c98a00"><summary>Día 8</summary><b>🖼️ Modo cultureta</b><br>Visita el museo que quieras y pon cara de entender muchísimo.</details><details class="fb" style="--c:#232b33"><summary>Día 9</summary><b>📖 Lectura y paseíto</b><br>Coge un libro y vete a Helen’s Park. Leer, pasear y presumir de vida zen.</details><details class="fb" style="--c:#1d4e89"><summary>Día 10</summary><b>⛰️ Cabras montesas</b><br>Lía a tus amigos para una excursión por la montaña. Las quejas, a partir de la cima.</details><details class="fb" style="--c:#17707a"><summary>Día 11</summary><b>🫐 Merendola de açaí</b><br>¡Es día de açaí! Merendola de la buena para tener la tripita contenta.</details><details class="fb" style="--c:#b3262e"><summary>Día 12</summary><b>⛓️ Entre rejas</b><br>Visita Kilmainham Gaol y cotillea las historias de la vieja cárcel. Lo bueno es que de esta sales.</details><details class="fb" style="--c:#5b3a75"><summary>Día 13</summary><b>🚴 Pedaleo con premio</b><br>¡Ruta en bici hasta Dún Laoghaire! Al llegar puedes presumir de piernas.</details><details class="fb" style="--c:#1f6f4a"><summary>Día 14</summary><b>🥤 Spanish vibes</b><br>Ábrete una cocacolita y móntate un aperitivo a la española en el patio. ¡A disfrutar del aire libre!</details><details class="fb" style="--c:#c98a00"><summary>Día 15</summary><b>🧺 Picnic de lujo</b><br>Libro, mantita y cositas ricas: toca lectura y picnic en St Stephen’s Green.</details><details class="fb" style="--c:#232b33"><summary>Día 16</summary><b>🐼 Noche de Panda Star</b><br>Junta a tus amigos y montad una tarde de bingo. ¡A disfrutar!</details><details class="fb" style="--c:#1d4e89"><summary>Día 17</summary><b>🎬 Modo croqueta</b><br>Toca manta y peli. Elige una superchuli y hazte una croqueta, a solas o en compañía.</details><details class="fb" style="--c:#17707a"><summary>Día 18</summary><b>🪴 Un nuevo amigo</b><br>Es hora de comprar una plantita. Ve al vivero más chuli y llévate la que más te guste. Ponerle nombre es obligatorio.</details><details class="fb" style="--c:#b3262e"><summary>Día 19</summary><b>📞 Comodín de la llamada</b><br>Reserva un ratito para llamar a alguien con quien lleves mucho sin hablar. Prepárate para el cotilleo atrasado.</details><details class="fb" style="--c:#5b3a75"><summary>Día 20</summary><b>🏞️ Vistas de postal</b><br>Sube a Killiney Hill a mirar la bahía. ¿Y si vas en bici? Ahí lo dejo.</details><details class="fb" style="--c:#1f6f4a"><summary>Día 21</summary><b>🏆 El final de la aventura</b><br>¡Lo has conseguido! Has vencido nubarrones y descubierto la magia de Dublín. Celébralo con una cena especial y brinda por tus tres mejores momentos. Toda aventura termina, pero esta ya es tuya para siempre.</details></div>
+<button class="btn" id="reset">Volver a tapar todo</button>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt"></h2>
+<div id="zone"><div id="plan" aria-live="polite"></div><canvas id="cv" aria-label="Zona para rascar"></canvas></div>
+<button class="btn" id="show">Destapar sin rascar</button>
+<button class="btn" id="close">Cerrar</button>
+</dialog>
+<script>
+document.documentElement.classList.add("js");
+// Para cambiar los planes, edita esta lista: [emoji, título, descripción]
+const PLANES=[
+["💌","Empezamos fuerte","Plan sorpresa para estrenar el calendario. Ponte guapi, que tienes una cita con Elenuski."],
+["📜","Ratón de biblioteca","Plántate en Trinity College y a buscar el famoso manuscrito, el Book of Kells. Pista: no está en el baño."],
+["💋","Peaje de besitos","A cruzar el Ha’penny Bridge. Ojo, que Elenuski exigirá el tradicional peaje de 200 besitos. No se admite Bizum."],
+["🎸","La banda del pub","Convence a tus amigos (con pucheritos si hace falta) y plantaos en un pub donde toque la típica banda en directo. Se permite cantar sin saberse la letra."],
+["🚲","¡Día de excursión!","Toca ir a Howth. ¿Piernas con ganas? En bici. ¿Piernas en huelga? En DART."],
+["🦌","Operación Bambi","¡Día de bici! Date una vuelta por Phoenix Park. Reto extra: hazte amigo de un ciervo. Su número de teléfono puntúa doble."],
+["🚪","Puertiteo","Paséate por Merrion Square, elige tu puerta favorita y hazle una buena sesión de fotos."],
+["🍺","Split the G","Ve a tu pub favorito, pide una Guinness y haz el Split the G. Si no sale a la primera, ya sabes, la ciencia requiere práctica."],
+["🖼️","Modo cultureta","Visita el museo que quieras y pon cara de entender muchísimo."],
+["📖","Lectura y paseíto","Coge un libro y vete a Helen’s Park. Leer, pasear y presumir de vida zen."],
+["⛰️","Cabras montesas","Lía a tus amigos para una excursión por la montaña. Las quejas, a partir de la cima."],
+["🫐","Merendola de açaí","¡Es día de açaí! Merendola de la buena para tener la tripita contenta."],
+["⛓️","Entre rejas","Visita Kilmainham Gaol y cotillea las historias de la vieja cárcel. Lo bueno es que de esta sales."],
+["🚴","Pedaleo con premio","¡Ruta en bici hasta Dún Laoghaire! Al llegar puedes presumir de piernas."],
+["🥤","Spanish vibes","Ábrete una cocacolita y móntate un aperitivo a la española en el patio. ¡A disfrutar del aire libre!"],
+["🧺","Picnic de lujo","Libro, mantita y cositas ricas: toca lectura y picnic en St Stephen’s Green."],
+["🐼","Noche de Panda Star","Junta a tus amigos y montad una tarde de bingo. ¡A disfrutar!"],
+["🎬","Modo croqueta","Toca manta y peli. Elige una superchuli y hazte una croqueta, a solas o en compañía."],
+["🪴","Un nuevo amigo","Es hora de comprar una plantita. Ve al vivero más chuli y llévate la que más te guste. Ponerle nombre es obligatorio."],
+["📞","Comodín de la llamada","Reserva un ratito para llamar a alguien con quien lleves mucho sin hablar. Prepárate para el cotilleo atrasado."],
+["🏞️","Vistas de postal","Sube a Killiney Hill a mirar la bahía. ¿Y si vas en bici? Ahí lo dejo."],
+["🏆","El final de la aventura","¡Lo has conseguido! Has vencido nubarrones y descubierto la magia de Dublín. Celébralo con una cena especial y brinda por tus tres mejores momentos. Toda aventura termina, pero esta ya es tuya para siempre."]];
+const COL=["#1f6f4a","#b3262e","#1d4e89","#c98a00","#5b3a75","#17707a","#232b33"];
+const KEY="dublin21v2";let open=[];
+try{open=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const $=id=>document.getElementById(id),grid=$("grid"),dlg=$("dlg"),cv=$("cv"),ctx=cv.getContext("2d");
+let cur=0,down=false,last=null,moves=0;
+function draw(){
+grid.innerHTML="";
+PLANES.forEach((p,i)=>{
+const b=document.createElement("button"),o=open.includes(i);
+b.className="door"+(i?"":" zero")+(o?" open":"");b.style.setProperty("--c",COL[(i*3)%7]);
+b.setAttribute("aria-label","Día "+i+(o?": "+p[1]:", tapado"));
+b.innerHTML=o?`<span class="num">Día ${i}</span><span class="emo">${p[0]}</span><span class="short">${p[1]}</span>`:`<span class="fan"></span><span class="num">${i}</span><span class="knob"></span>`;
+b.onclick=()=>show(i);grid.appendChild(b)});
+$("count").textContent=open.length+" de 22 misiones descubiertas.";
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(open))}catch(e){}draw()}
+function reveal(){cv.style.display="none";$("show").hidden=true;$("plan").style.visibility="visible";if(!open.includes(cur)){open.push(cur);save()}}
+function show(i){
+cur=i;moves=0;const p=PLANES[i];$("dt").textContent="Día "+i;
+$("plan").innerHTML=`<span style="font-size:3rem">${p[0]}</span><b>${p[1]}</b><p>${p[2]}</p>`;
+const done=open.includes(i);cv.style.display=done?"none":"block";$("show").hidden=done;
+$("plan").style.visibility=done?"visible":"hidden";
+dlg.showModal();
+if(done)return;
+cv.width=cv.clientWidth;cv.height=cv.clientHeight;
+ctx.globalCompositeOperation="source-over";
+const g=ctx.createLinearGradient(0,0,cv.width,cv.height);
+g.addColorStop(0,"#b8860b");g.addColorStop(.5,"#f6d365");g.addColorStop(1,"#a87409");
+ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+ctx.fillStyle="#3d2c00";ctx.textAlign="center";ctx.font="bold 24px Nunito,sans-serif";
+ctx.fillText("☘️ Rasca aquí ☘️",cv.width/2,cv.height/2);
+ctx.globalCompositeOperation="destination-out";
+}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function scratch(e){
+if(!down)return;const n=pos(e);
+ctx.lineWidth=44;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(...(last||n));ctx.lineTo(n[0]+.1,n[1]);ctx.stroke();last=n;
+if(++moves%8===0){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let k=3;k<d.length;k+=64){t++;if(!d[k])c++}if(c/t>.5)reveal()}
+}
+cv.onpointerdown=e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);$("plan").style.visibility="visible";scratch(e)};
+cv.onpointermove=scratch;
+cv.onpointerup=cv.onpointercancel=()=>down=false;
+$("show").onclick=reveal;
+$("close").onclick=()=>dlg.close();
+let sure=false;
+$("reset").onclick=e=>{if(!sure){sure=true;e.target.textContent="Pulsa otra vez para confirmar";return}sure=false;open=[];e.target.textContent="Volver a tapar todo";save()};
+draw();
+if(matchMedia("(max-width:640px)").matches)$("intro").open=false;
+</script>
+</body>
+</html>
